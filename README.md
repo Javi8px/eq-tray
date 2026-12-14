@@ -1,0 +1,96 @@
+<p align="center">
+  <img src="docs/icon.png" alt="EQ Tray icon" width="120">
+</p>
+
+<h1 align="center">EQ Tray</h1>
+
+<p align="center">
+  <b>Sound processing in the Windows taskbar.</b><br>
+  Five sliders change the sound of everything that plays on your PC.
+</p>
+
+<p align="center">
+  <b>Free and donationware.</b> If you like EQ Tray, you can support it on
+  <a href="https://ko-fi.com/javi8">Ko-fi</a>.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Javi8px/eq-tray/releases/latest">Download the installer</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/Javi8px/eq-tray/releases/latest">User manual (PDF, light or dark)</a>
+</p>
+
+## Screenshots
+
+| Light mode | Dark mode |
+| --- | --- |
+| <img src="docs/screenshots/panel-light.png" alt="EQ Tray panel in light mode" width="320"> | <img src="docs/screenshots/panel-dark.png" alt="EQ Tray panel in dark mode" width="320"> |
+
+<img src="docs/screenshots/settings-menu.png" alt="EQ Tray settings menu" width="320">
+
+## What it does
+
+Click the EQ Tray speaker in the taskbar. A small panel opens above the taskbar, in the style
+of the Windows volume panel. It has five sliders:
+
+| Slider | What it does |
+| --- | --- |
+| Clarity | presence peak and high shelf |
+| Ambience | small stereo reverb |
+| Surround Sound | mid/side stereo widening |
+| Dynamic Boost | compressor with makeup gain |
+| Bass Boost | low shelf |
+
+Strong values make the sound louder, so the settings menu has a **Level match** tick. It keeps
+the average level the same as the input: the same Windows volume sounds about as loud with the
+effect on or off. It changes the level only, not the tone, and it is off in a new installation.
+
+The panel follows the Windows theme: the taskbar colours, the accent colour and the light or
+dark mode setting. The tray icon shows a green light while the sound processing runs, and a red
+light when it is off.
+
+## Download
+
+- [EQTray-Setup-1.0.3.exe](https://github.com/Javi8px/eq-tray/releases/latest) - the setup program.
+- [EQ Tray Manual Light-readable.pdf](https://github.com/Javi8px/eq-tray/releases/latest) - the user manual with white pages.
+- [EQ Tray Manual Dark-readable.pdf](https://github.com/Javi8px/eq-tray/releases/latest) - the same manual with black pages.
+
+The setup offers two tasks: start EQ Tray with Windows, and install VB-Cable. When EQ Tray is
+already installed, the setup first asks if you want to uninstall it.
+
+> **Note:** The installer is not code-signed yet. Windows may show “Windows protected your PC”.
+> Click **More info**, then **Run anyway**. Windows does not know the publisher yet.
+
+## Requirements
+
+- Windows 11, 64-bit.
+- .NET Desktop Runtime 10. The setup installs it when it is missing.
+- VB-Cable virtual audio cable. The setup downloads the free driver from vb-audio.com. VB-Cable
+  is donationware from VB-Audio; support its author if you like it.
+
+EQ Tray sends all sound through VB-Cable. It records the cable, processes the sound and plays it
+to your speakers. When you turn EQ Tray off or quit it, your normal speaker comes back.
+
+## Support
+
+- Report a problem: [open an issue](https://github.com/Javi8px/eq-tray/issues).
+- Attach `EQTray.log` from `%LOCALAPPDATA%\EQTray\logs\EQTray.log`. Check the file first; it
+  lists your device names.
+- Read the [user manual](https://github.com/Javi8px/eq-tray/releases/latest) for setup and
+  troubleshooting.
+
+## Free and donationware
+
+EQ Tray is free to use. Donations are optional. If you want to support development, use
+[Ko-fi](https://ko-fi.com/javi8).
+
+## Notes
+
+- The sound runs at 48 kHz, 16-bit stereo. EQ Tray uses winmm, so latency is about 100-200 ms.
+- Your settings are in `%APPDATA%\EQTray\settings.json`.
+- The log file is `%LOCALAPPDATA%\EQTray\logs\EQTray.log`.
+- VB-Cable is donationware from VB-Audio: <https://vb-audio.com/Cable/>.
+
+## License
+
+EQ Tray is released under the [MIT License](LICENSE).
