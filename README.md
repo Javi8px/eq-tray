@@ -30,6 +30,10 @@
 | --- | --- |
 | <img src="docs/screenshots/presets-light.png" alt="EQ Tray preset tiles in light mode" width="320"> | <img src="docs/screenshots/presets-dark.png" alt="EQ Tray preset tiles in dark mode" width="320"> |
 
+| Colours, light mode | Colours, dark mode |
+| --- | --- |
+| <img src="docs/screenshots/colours-light.png" alt="Windows Settings Colours page with the EQ Tray panel in light mode" width="320"> | <img src="docs/screenshots/colours-dark.png" alt="Windows Settings Colours page with the EQ Tray panel in dark mode" width="320"> |
+
 <img src="docs/screenshots/settings-menu.png" alt="EQ Tray settings menu" width="320">
 
 ## What it does
