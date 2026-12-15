@@ -54,11 +54,13 @@ the average level the same as the input: the same Windows volume sounds about as
 effect on or off. It changes the level only, not the tone, and it is off in a new installation.
 
 Scroll down over the panel, or click the scroll mark at the right of the sliders, to open
-seven preset tiles: General, Music, Movies, Gaming, Speech, Bass Boost and Flat. A tile sets
-all five sliders at once and a hidden ten-band tone curve from 63 Hz to 16 kHz that the panel
-does not show. The tile that matches the current slider values has the accent colour. Hover over
-a tile to see a short description of its sound. Scroll up to go back to the sliders. The panel
-and the tiles have the size of the Windows quick settings panel.
+eight preset tiles: General, Music, Movies, Gaming, Speech, Bass Boost, Flat and Custom. A tile
+sets all five sliders at once and a hidden ten-band tone curve from 63 Hz to 16 kHz that the
+panel does not show. The active tile has the accent colour. Move a slider by hand and the Custom
+tile becomes active and saves that latest state, including the hidden tone curve. Click another
+preset and then Custom to go back to it. Hover over a tile to see its description right under
+the mouse pointer, in the same white bubble as the slider tips. Scroll up to go back to the
+sliders. The panel and the tiles have the size of the Windows quick settings panel.
 
 The panel follows the Windows theme: the taskbar colours, the accent colour and the light or
 dark mode setting. The tray icon shows a green light while the sound processing runs, and a red
