@@ -55,9 +55,10 @@ effect on or off. It changes the level only, not the tone, and it is off in a ne
 
 Scroll down over the panel, or click the scroll mark at the right of the sliders, to open
 seven preset tiles: General, Music, Movies, Gaming, Speech, Bass Boost and Flat. A tile sets
-all five sliders at once. The tile that matches the current slider values has the accent
-colour. Scroll up to go back to the sliders. The panel and the tiles have the size of the
-Windows quick settings panel.
+all five sliders at once and a hidden ten-band tone curve from 63 Hz to 16 kHz that the panel
+does not show. The tile that matches the current slider values has the accent colour. Scroll up
+to go back to the sliders. The panel and the tiles have the size of the Windows quick settings
+panel.
 
 The panel follows the Windows theme: the taskbar colours, the accent colour and the light or
 dark mode setting. The tray icon shows a green light while the sound processing runs, and a red
