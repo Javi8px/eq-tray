@@ -56,9 +56,9 @@ effect on or off. It changes the level only, not the tone, and it is off in a ne
 Scroll down over the panel, or click the scroll mark at the right of the sliders, to open
 seven preset tiles: General, Music, Movies, Gaming, Speech, Bass Boost and Flat. A tile sets
 all five sliders at once and a hidden ten-band tone curve from 63 Hz to 16 kHz that the panel
-does not show. The tile that matches the current slider values has the accent colour. Scroll up
-to go back to the sliders. The panel and the tiles have the size of the Windows quick settings
-panel.
+does not show. The tile that matches the current slider values has the accent colour. Hover over
+a tile to see a short description of its sound. Scroll up to go back to the sliders. The panel
+and the tiles have the size of the Windows quick settings panel.
 
 The panel follows the Windows theme: the taskbar colours, the accent colour and the light or
 dark mode setting. The tray icon shows a green light while the sound processing runs, and a red
@@ -66,7 +66,7 @@ light when it is off.
 
 ## Download
 
-- [EQTray-Setup-1.0.4.exe](https://github.com/Javi8px/eq-tray/releases/latest) - the setup program.
+- [EQTray-Setup-1.0.5.exe](https://github.com/Javi8px/eq-tray/releases/latest) - the setup program.
 - [EQ Tray Manual Light-readable.pdf](https://github.com/Javi8px/eq-tray/releases/latest) - the user manual with white pages.
 - [EQ Tray Manual Dark-readable.pdf](https://github.com/Javi8px/eq-tray/releases/latest) - the same manual with black pages.
 
