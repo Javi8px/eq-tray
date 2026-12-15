@@ -26,6 +26,10 @@
 | --- | --- |
 | <img src="docs/screenshots/panel-light.png" alt="EQ Tray panel in light mode" width="320"> | <img src="docs/screenshots/panel-dark.png" alt="EQ Tray panel in dark mode" width="320"> |
 
+| Presets, light mode | Presets, dark mode |
+| --- | --- |
+| <img src="docs/screenshots/presets-light.png" alt="EQ Tray preset tiles in light mode" width="320"> | <img src="docs/screenshots/presets-dark.png" alt="EQ Tray preset tiles in dark mode" width="320"> |
+
 <img src="docs/screenshots/settings-menu.png" alt="EQ Tray settings menu" width="320">
 
 ## What it does
@@ -45,13 +49,19 @@ Strong values make the sound louder, so the settings menu has a **Level match** 
 the average level the same as the input: the same Windows volume sounds about as loud with the
 effect on or off. It changes the level only, not the tone, and it is off in a new installation.
 
+Scroll down over the panel, or click the scroll mark at the right of the sliders, to open
+seven preset tiles: General, Music, Movies, Gaming, Speech, Bass Boost and Flat. A tile sets
+all five sliders at once. The tile that matches the current slider values has the accent
+colour. Scroll up to go back to the sliders. The panel and the tiles have the size of the
+Windows quick settings panel.
+
 The panel follows the Windows theme: the taskbar colours, the accent colour and the light or
 dark mode setting. The tray icon shows a green light while the sound processing runs, and a red
 light when it is off.
 
 ## Download
 
-- [EQTray-Setup-1.0.3.exe](https://github.com/Javi8px/eq-tray/releases/latest) - the setup program.
+- [EQTray-Setup-1.0.4.exe](https://github.com/Javi8px/eq-tray/releases/latest) - the setup program.
 - [EQ Tray Manual Light-readable.pdf](https://github.com/Javi8px/eq-tray/releases/latest) - the user manual with white pages.
 - [EQ Tray Manual Dark-readable.pdf](https://github.com/Javi8px/eq-tray/releases/latest) - the same manual with black pages.
 
@@ -86,7 +96,7 @@ EQ Tray is free to use. Donations are optional. If you want to support developme
 
 ## Notes
 
-- The sound runs at 48 kHz, 16-bit stereo. EQ Tray uses winmm, so latency is about 100-200 ms.
+- The sound runs at 48 kHz, 24-bit stereo. EQ Tray uses winmm, so latency is about 100-200 ms.
 - Your settings are in `%APPDATA%\EQTray\settings.json`.
 - The log file is `%LOCALAPPDATA%\EQTray\logs\EQTray.log`.
 - VB-Cable is donationware from VB-Audio: <https://vb-audio.com/Cable/>.
