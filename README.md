@@ -68,7 +68,7 @@ light when it is off.
 
 ## Download
 
-- [EQTray-Setup-1.2.exe](https://github.com/Javi8px/eq-tray/releases/latest) - the setup program.
+- [EQTray-Setup-1.2.1.exe](https://github.com/Javi8px/eq-tray/releases/latest) - the setup program.
 - [EQ Tray Manual Light-readable.pdf](https://github.com/Javi8px/eq-tray/releases/latest) - the user manual with white pages.
 - [EQ Tray Manual Dark-readable.pdf](https://github.com/Javi8px/eq-tray/releases/latest) - the same manual with black pages.
 
