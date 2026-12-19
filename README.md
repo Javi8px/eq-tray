@@ -55,12 +55,12 @@ effect on or off. It changes the level only, not the tone, and it is off in a ne
 
 Scroll down over the panel, or click the scroll mark at the right of the sliders, to open
 eight preset tiles: General, Music, Movies, Gaming, Speech, Bass Boost, Flat and Custom. A tile
-sets all five sliders at once and a hidden ten-band tone curve from 63 Hz to 16 kHz that the
-panel does not show. The active tile has the accent colour. Move a slider by hand and the Custom
-tile becomes active and saves that latest state, including the hidden tone curve. Click another
-preset and then Custom to go back to it. Hover over a tile to see its description right under
-the mouse pointer, in the same white bubble as the slider tips. Scroll up to go back to the
-sliders. The panel and the tiles have the size of the Windows quick settings panel.
+sets only a hidden ten-band tone curve from 63 Hz to 16 kHz that the panel does not show. The
+five sliders stay where you set them, so the curve and the sliders add to each other. The active
+tile has the accent colour. Moving a slider does not change the active tile. Click another
+preset to change the curve. Hover over a tile to see its description right under the mouse
+pointer, in the same white bubble as the slider tips. Scroll up to go back to the sliders. The
+panel and the tiles have the size of the Windows quick settings panel.
 
 The panel follows the Windows theme: the taskbar colours, the accent colour and the light or
 dark mode setting. The tray icon shows a green light while the sound processing runs, and a red
@@ -68,7 +68,7 @@ light when it is off.
 
 ## Download
 
-- [EQTray-Setup-1.0.8.exe](https://github.com/Javi8px/eq-tray/releases/latest) - the setup program.
+- [EQTray-Setup-1.0.9.exe](https://github.com/Javi8px/eq-tray/releases/latest) - the setup program.
 - [EQ Tray Manual Light-readable.pdf](https://github.com/Javi8px/eq-tray/releases/latest) - the user manual with white pages.
 - [EQ Tray Manual Dark-readable.pdf](https://github.com/Javi8px/eq-tray/releases/latest) - the same manual with black pages.
 
