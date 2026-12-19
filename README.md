@@ -54,7 +54,7 @@ the average level the same as the input: the same Windows volume sounds about as
 effect on or off. It changes the level only, not the tone, and it is off in a new installation.
 
 Scroll down over the panel, or click the scroll mark at the right of the sliders, to open
-eight preset tiles: General, Music, Movies, Gaming, Speech, Bass Boost, Flat and Custom. A tile
+seven preset tiles: General, Music, Movies, Gaming, Speech, Bass Boost and Flat. A tile
 sets only a hidden ten-band tone curve from 63 Hz to 16 kHz that the panel does not show. The
 five sliders stay where you set them, so the curve and the sliders add to each other. The active
 tile has the accent colour. Moving a slider does not change the active tile. Click another
@@ -68,7 +68,7 @@ light when it is off.
 
 ## Download
 
-- [EQTray-Setup-1.2.1.exe](https://github.com/Javi8px/eq-tray/releases/latest) - the setup program.
+- [EQTray-Setup-1.2.2.exe](https://github.com/Javi8px/eq-tray/releases/latest) - the setup program.
 - [EQ Tray Manual Light-readable.pdf](https://github.com/Javi8px/eq-tray/releases/latest) - the user manual with white pages.
 - [EQ Tray Manual Dark-readable.pdf](https://github.com/Javi8px/eq-tray/releases/latest) - the same manual with black pages.
 
