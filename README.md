@@ -68,12 +68,15 @@ light when it is off.
 
 ## Download
 
-- [EQTray-Setup-1.0.10.exe](https://github.com/Javi8px/eq-tray/releases/latest) - the setup program.
+- [EQTray-Setup-1.2.exe](https://github.com/Javi8px/eq-tray/releases/latest) - the setup program.
 - [EQ Tray Manual Light-readable.pdf](https://github.com/Javi8px/eq-tray/releases/latest) - the user manual with white pages.
 - [EQ Tray Manual Dark-readable.pdf](https://github.com/Javi8px/eq-tray/releases/latest) - the same manual with black pages.
 
-The setup offers two tasks: start EQ Tray with Windows, and install VB-Cable. When EQ Tray is
-already installed, the setup first asks if you want to uninstall it.
+The setup offers one task: start EQ Tray with Windows. Setup installs VB-Cable silently when it
+is missing. The task page and the Ready page show this notice with a clickable vb-cable.com
+link: "EQ Tray sends sound through VB-Cable (vb-cable.com), by VB-Audio. Setup installs VB-Cable
+silently when it is missing. VB-CABLE is a donationware, all participations are welcome." When
+EQ Tray is already installed, the setup first asks if you want to uninstall it.
 
 > **Note:** The installer is not code-signed yet. Windows may show “Windows protected your PC”.
 > Click **More info**, then **Run anyway**. Windows does not know the publisher yet.
@@ -82,8 +85,9 @@ already installed, the setup first asks if you want to uninstall it.
 
 - Windows 11, 64-bit.
 - .NET Desktop Runtime 10. The setup installs it when it is missing.
-- VB-Cable virtual audio cable. The setup downloads the free driver from vb-audio.com. VB-Cable
-  is donationware from VB-Audio; support its author if you like it.
+- VB-Cable virtual audio cable. The setup downloads the free driver from vb-audio.com and
+  installs it silently when it is missing. VB-Cable is donationware from VB-Audio; all
+  participations are welcome. See https://vb-cable.com.
 
 EQ Tray sends all sound through VB-Cable. It records the cable, processes the sound and plays it
 to your speakers. When you turn EQ Tray off or quit it, your normal speaker comes back.
