@@ -75,6 +75,16 @@ preset to change the curve. Hover over a tile to see its description right under
 pointer, in the same white bubble as the slider tips. Scroll up to go back to the sliders. The
 panel and the tiles have the size of the Windows quick settings panel.
 
+| Preset | What it does |
+| --- | --- |
+| General | A balanced everyday curve with a little of everything. |
+| Music | A gentle smile curve with a warm low end. |
+| Movies | Deep bass, wide image, dialogue kept clear. |
+| Gaming | Footsteps and cues pushed forward for spatial awareness. |
+| Speech | Cuts rumble, lifts consonants for podcasts and calls. |
+| Bass Boost | Strong sub-bass curve. |
+| Flat | No colouring at all – the reference curve. |
+
 The panel follows the Windows theme: the taskbar colours, the accent colour and the light or
 dark mode setting. The tray icon shows a green light while the sound processing runs, and a red
 light when it is off.
