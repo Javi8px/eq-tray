@@ -1,2 +1,8 @@
-*.exe
-*.pdf
+bin/
+obj/
+publish/
+dist/
+docx_media/
+~$*
+*.user
+.vs/

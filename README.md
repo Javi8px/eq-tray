@@ -22,6 +22,8 @@
   <a href="https://github.com/Javi8px/eq-tray/releases/latest">User manual (PDF, light or dark)</a>
 </p>
 
+[![Build](https://github.com/Javi8px/eq-tray/actions/workflows/build.yml/badge.svg)](https://github.com/Javi8px/eq-tray/actions/workflows/build.yml)
+
 ## Demo
 
 The panel opens from the tray icon, above the taskbar. Scroll down for the presets.
@@ -138,6 +140,22 @@ A restart can be needed after VB-Cable installs, before the device shows up.
 - **VB-Cable is required.** Setup installs it for you. VB-Cable is donationware from VB-Audio.
 - **Restart can be needed** after VB-Cable installs, before the device shows up.
 - **Start apps after EQ Tray switches the device.** Some apps keep the device they started with.
+
+## Build from source
+
+The source code is in `src/EQTray` (C#, WPF and NAudio). The installer is `installer/EQTray.iss`. The app builds with the .NET 10 SDK:
+
+```powershell
+dotnet build src/EQTray/EQTray.csproj -c Release
+```
+
+To build the app and the installer:
+
+```powershell
+.\build.ps1
+```
+
+This needs the .NET 10 SDK and Inno Setup 6. The GitHub Actions workflow in `.github/workflows/build.yml` runs the build on each push. The README screenshots and GIFs are in `docs/screenshots`; `tools/make-readme-gifs.py` rebuilds the GIFs.
 
 ## Support
 

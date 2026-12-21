@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EQ Tray User Manual</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 16mm 16mm; }
+  html, body { background: #ffffff; }
+  body {
+    margin: 0; color: #111111; background: #ffffff;
+    font-family: "Segoe UI", "Segoe UI Variable Text", Arial, sans-serif;
+    font-size: 10.5pt; line-height: 1.5;
+  }
+  h1 { font-size: 30pt; font-weight: 600; margin: 0 0 6pt; letter-spacing: -0.5pt; }
+  h2 {
+    font-size: 16pt; font-weight: 600; margin: 0 0 10pt;
+    padding-bottom: 5pt; border-bottom: 2px solid #C2410C;
+  }
+  h3 { font-size: 11.5pt; font-weight: 600; margin: 14pt 0 4pt; }
+  p { margin: 0 0 8pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin: 0 0 3pt; }
+  .section { page-break-before: always; }
+  .cover { page-break-after: always; padding-top: 24mm; position: relative; }
+  /* The icon sits on the right, at the height of the contents list. The spacer keeps
+     the title block where it was. */
+  .cover .logo { position: absolute; left: 84mm; top: 156mm; width: 40mm; height: 40mm; }
+  .cover .logo-space { height: 60mm; }
+  .cover .kicker { font-size: 10pt; letter-spacing: 2pt; text-transform: uppercase; color: #C2410C; font-weight: 600; }
+  .cover h1 { margin-top: 10pt; }
+  .cover .lead { font-size: 12pt; color: #333333; max-width: 120mm; margin-top: 12pt; }
+  .cover .meta { margin-top: 40mm; font-size: 9.5pt; color: #555555; }
+  .toc { margin-top: 14mm; font-size: 10pt; color: #333333; }
+  .toc div { margin-bottom: 3pt; }
+  .toc span { display: inline-block; width: 8mm; color: #C2410C; font-weight: 600; }
+  figure { margin: 8pt 0 14pt; text-align: center; page-break-inside: avoid; }
+  figure img { display: block; margin: 0 auto; border: 1px solid #dcdcdc; border-radius: 3px; }
+  /* The panel shots have a transparent background, so no box around the image. */
+  .shot img, .compare img { border: 0; border-radius: 0; }
+  .shot img { width: 116mm; }
+  .presets-shot img { width: 100mm; }
+  .theme-shot img { width: 170mm; }
+  .compare { display: flex; gap: 5mm; margin: 4pt 0 10pt; page-break-inside: avoid; }
+  .compare figure { flex: 1; margin: 0; }
+  .compare img { width: 100%; }
+  .wide img { width: 136mm; }
+  figcaption { font-size: 8.5pt; color: #555555; margin-top: 5pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; }
+  th, td { text-align: left; padding: 4pt 6pt; border-bottom: 1px solid #e2e2e2; vertical-align: top; }
+  th { font-size: 9pt; text-transform: uppercase; letter-spacing: 0.5pt; color: #666666; font-weight: 600; }
+  td.name { width: 34mm; font-weight: 600; }
+  td.range { width: 20mm; color: #555555; }
+  table { page-break-inside: avoid; }
+  .note { background: #f6f6f6; border-left: 3px solid #C2410C; padding: 7pt 10pt; margin: 10pt 0; font-size: 9.5pt; }
+  .note strong { font-weight: 600; }
+  code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 9pt; background: #f2f2f2; padding: 0 3pt; }
+  .keep { page-break-inside: avoid; }
+
+  /* Dark version. The build adds class="dark" to the body. */
+  html.dark { background: #101010; }
+  body.dark {
+    background: #101010; color: #E6E6E6;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  body.dark .cover .kicker, body.dark .cover .toc span { color: #E9854F; }
+  body.dark .cover .lead, body.dark .toc { color: #C8C8C8; }
+  body.dark .cover .meta { color: #9A9A9A; }
+  body.dark h2 { border-bottom-color: #E9854F; }
+  body.dark figure img { border-color: #3A3A3A; }
+  body.dark figcaption { color: #9A9A9A; }
+  body.dark th, body.dark td { border-bottom-color: #2A2A2A; }
+  body.dark th { color: #A8A8A8; }
+  body.dark td.range { color: #A8A8A8; }
+  body.dark .note { background: #1B1B1B; border-left-color: #E9854F; }
+  body.dark code { background: #242424; color: #E6E6E6; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="logo-space"></div>
+  <img class="logo" src="img/00-icon.png" alt="EQ Tray icon">
+  <div class="kicker">User manual</div>
+  <h1>EQ Tray</h1>
+  <div class="lead">Sound processing in the Windows taskbar. Five sliders change the sound of
+  everything that plays on your PC.</div>
+
+  <div class="toc">
+    <div><span>1</span>Install EQ Tray</div>
+    <div><span>2</span>Open the panel</div>
+    <div><span>3</span>The five sliders</div>
+    <div><span>4</span>Presets</div>
+    <div><span>5</span>Turn the DSP on and off</div>
+    <div><span>6</span>The settings menu</div>
+    <div><span>7</span>The taskbar icon</div>
+    <div><span>8</span>Colours and theme</div>
+    <div><span>9</span>Volume, sound quality and delays</div>
+    <div><span>10</span>Settings, log file and removal</div>
+  </div>
+
+  <div class="meta">Version 1.2.2 &middot; December 2026 &middot; Windows 11, 64-bit</div>
+</div>
+
+<h2>1. Install EQ Tray</h2>
+
+<p>EQ Tray is a normal Windows program with a Setup wizard. You need an administrator account.
+The wizard has four pages.</p>
+
+<figure class="wide">
+  <img src="img/01-destination.png" alt="Select Destination Location page">
+  <figcaption>Page 1: Select Destination Location. Click Next to use the folder
+  <code>C:\Program Files\EQ Tray</code>, or click Browse to choose another folder.</figcaption>
+</figure>
+
+<p>The wizard starts on this page. It has no welcome page. Click <strong>Next</strong> to keep the
+default folder.</p>
+
+<figure class="wide">
+  <img src="img/02-tasks.png" alt="Select Additional Tasks page">
+  <figcaption>Page 2: Select Additional Tasks. The task is ticked. Click Next.</figcaption>
+</figure>
+
+<p>One task is on this page:</p>
+<ul>
+  <li><strong>Start EQ Tray with Windows</strong>: EQ Tray starts when you log in. You can change
+  this later in the settings menu.</li>
+</ul>
+
+<p>EQ Tray needs the VB-Cable driver to process the sound. Setup installs the driver silently
+when it is missing, with no tickbox and no questions. The page shows this notice: <em>EQ Tray
+sends sound through VB-Cable (vb-cable.com), by VB-Audio. Setup installs VB-Cable silently when
+it is missing. VB-CABLE is a donationware, all participations are welcome.</em> Setup gets the
+free driver from vb-audio.com and does not change it. Below the notice is a link to
+https://vb-cable.com.</p>
+
+<div class="note"><strong>Note:</strong> When Windows lists a VB-Cable device already, Setup does
+not install the driver again. A restart can be needed after the driver installs.</div>
+
+<figure class="wide">
+  <img src="img/03-ready.png" alt="Ready to Install page">
+  <figcaption>Page 3: Ready to Install. Check the folder and the tasks. Click Install.</figcaption>
+</figure>
+
+<p>Click <strong>Install</strong>. The files are copied. This takes a few seconds.</p>
+
+<figure class="wide">
+  <img src="img/04-finish.png" alt="Completing the Setup wizard page">
+  <figcaption>Page 4: Completing the EQ Tray Setup Wizard. Click Finish to start EQ Tray.</figcaption>
+</figure>
+
+<p>Keep <strong>Launch EQ Tray</strong> ticked and click <strong>Finish</strong>. EQ Tray starts and
+its icon shows in the taskbar, next to the Windows volume icon. The panel opens one time.</p>
+
+<h2 class="section">2. Open the panel</h2>
+
+<p>The EQ Tray icon is in the taskbar corner, next to the Windows volume icon. It has three bars
+and a small light.</p>
+
+<figure class="shot">
+  <img src="img/10-panel.png" alt="EQ Tray panel above the taskbar">
+  <figcaption>The panel opens above the taskbar. The icon with the green light is EQ Tray.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>One click</strong> on the icon opens the panel. The panel slides up from the taskbar.</li>
+  <li><strong>One more click</strong> closes the panel.</li>
+  <li>A click outside the panel closes it too.</li>
+</ul>
+
+<p>The panel stays above other windows. It does not show in the taskbar button list.</p>
+
+<p>When the panel is already open, the same click that closes it does not open it again. A fast
+double click is also safe: the panel stays closed.</p>
+
+<h2 class="section">3. The five sliders</h2>
+
+<p>Each slider changes one part of the sound. The number on the right shows the value. The range is
+0 to 10. At 0 the slider has no effect.</p>
+
+<table>
+  <tr><th>Slider</th><th>What it does</th><th>Range</th></tr>
+  <tr><td class="name">Clarity</td><td>Lifts voices and details with a presence peak and a high
+  shelf.</td><td class="range">0 &ndash; 10</td></tr>
+  <tr><td class="name">Ambience</td><td>Adds a small room echo. It makes the sound feel wider.</td>
+  <td class="range">0 &ndash; 10</td></tr>
+  <tr><td class="name">Surround Sound</td><td>Widens the stereo image.</td><td class="range">0 &ndash; 10</td></tr>
+  <tr><td class="name">Dynamic Boost</td><td>Makes quiet parts louder with a compressor and makeup
+  gain.</td><td class="range">0 &ndash; 10</td></tr>
+  <tr><td class="name">Bass Boost</td><td>Adds more deep bass with a low shelf.</td>
+  <td class="range">0 &ndash; 10</td></tr>
+</table>
+
+<ul>
+  <li><strong>Drag</strong> the round knob to set a value.</li>
+  <li><strong>Scroll</strong> over a slider to change the value by 1.</li>
+  <li><strong>Double-click</strong> a slider to set it back to 0.</li>
+</ul>
+
+<p>EQ Tray saves every change at once. The values are there again after a restart. Strong settings
+make the sound louder, so the level match keeps the average level the same as the input.</p>
+
+<div class="note"><strong>Tip:</strong> Start with Bass Boost 4 and Clarity 3. Add the other
+sliders in small steps.</div>
+
+<p>EQ Tray also has presets that set a hidden tone curve. The sliders stay as you set them.
+Scroll down over the panel to open the presets. Chapter 4 explains them.</p>
+
+<h2 class="section">4. Presets</h2>
+
+<p>Presets set a hidden ten-band tone curve (63 Hz to 16 kHz). The panel does not show the ten
+bands. The five sliders are separate and stay where you set them, so the preset curve and the
+sliders add to each other. Scroll one step down over the panel, or click the scroll mark at the
+right, to open the preset tiles.</p>
+
+<figure class="shot presets-shot">
+  <img src="img/13-presets.png" alt="The preset tiles in the panel">
+  <figcaption>The preset tiles. The active tile has the accent colour (here: Bass Boost).</figcaption>
+</figure>
+
+<table>
+  <tr><th>Preset</th><th>What it does</th></tr>
+  <tr><td class="name">General</td><td>A balanced everyday curve with a little of everything.</td></tr>
+  <tr><td class="name">Music</td><td>A gentle smile curve with a warm low end.</td></tr>
+  <tr><td class="name">Movies</td><td>Deep bass, wide image, dialogue kept clear.</td></tr>
+  <tr><td class="name">Gaming</td><td>Footsteps and cues pushed forward for spatial awareness.</td></tr>
+  <tr><td class="name">Speech</td><td>Cuts rumble, lifts consonants for podcasts and calls.</td></tr>
+  <tr><td class="name">Bass Boost</td><td>Strong sub-bass curve.</td></tr>
+  <tr><td class="name">Flat</td><td>No colouring at all &ndash; the reference curve.</td></tr>
+</table>
+
+<ul>
+  <li><strong>Hover over a tile</strong> to see a short description. <strong>Click a tile</strong>
+  to apply the preset: the hidden tone curve changes, and the five sliders stay where they are.
+  EQ Tray saves the curve.</li>
+  <li>Move a slider at any time. The active preset tile does not change. The slider works on top
+  of the preset curve.</li>
+  <li><strong>Scroll one step up</strong>, or click the scroll mark at the right, to return to the
+  sliders.</li>
+  <li>When the DSP is off, the preset tiles are dimmed and do not respond. Turn the DSP on to use
+  them.</li>
+</ul>
+
+<h2 class="section">5. Turn the DSP on and off</h2>
+
+<p>The switch at the top-right of the panel turns the sound processing on and off. The switch does
+the same as <strong>Turn off EQ Tray</strong> in the settings menu.</p>
+
+<figure class="shot">
+  <img src="img/12-panel-off.png" alt="Panel with the DSP turned off">
+  <figcaption>The switch is off. The sliders keep their values, and the status shows DSP Bypassed
+  with a red dot.</figcaption>
+</figure>
+
+<p>When the DSP is off, EQ Tray gives the sound back to the normal Windows speaker. The tray icon
+shows a red light. Click the switch again to turn the DSP on. The status shows
+<strong>DSP Active</strong> with a green dot.</p>
+
+<h2 class="section">6. The settings menu</h2>
+
+<p>Click the gear at the bottom-right of the panel to open the settings menu.</p>
+
+<figure class="shot">
+  <img src="img/11-settings-menu.png" alt="The settings menu of the panel">
+  <figcaption>The settings menu. The tick shows the speaker in use and the startup state.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Output speaker</strong>: the speakers EQ Tray plays to. A tick shows the speaker in
+  use. Click another speaker to switch. EQ Tray remembers the choice. If the speaker goes away,
+  EQ Tray uses the Windows default speaker.</li>
+  <li><strong>Start with Windows</strong>: a tick means EQ Tray starts when you log in. Click the
+  item to change it.</li>
+  <li><strong>Level match</strong>: a tick keeps the loudness the same. The panel then sounds as
+  loud with the effect on or off, so strong settings do not surprise you. It changes the level
+  only, not the tone. It is off in a new installation.</li>
+  <li><strong>Turn off EQ Tray</strong>: stops the sound processing and gives the sound back to
+  the normal speaker. The item then changes to <strong>Turn on EQ Tray</strong>.</li>
+  <li><strong>Quit EQ Tray</strong>: closes the program. The sound goes back to the normal speaker.</li>
+  <li><strong>About EQ Tray</strong>: shows the version of EQ Tray.</li>
+</ul>
+
+<h2 class="section">7. The taskbar icon</h2>
+
+<p>The icon has three bars and a small light. The light follows the Windows theme, like the bars.</p>
+<ul>
+  <li><strong>Green light</strong>: the DSP runs.</li>
+  <li><strong>Red light</strong>: the DSP is off and the normal speaker is active.</li>
+</ul>
+
+<p>A right click on the icon opens a short menu:</p>
+<ul>
+  <li><strong>Open EQ Tray</strong>: opens the panel.</li>
+  <li><strong>Turn off EQ Tray</strong>: the same as the switch in the panel.</li>
+  <li><strong>Quit EQ Tray</strong>: closes the program and restores the speaker.</li>
+  <li><strong>About EQ Tray</strong>: shows the version.</li>
+</ul>
+
+<p>If you start EQ Tray a second time, the panel of the running EQ Tray opens. There is only one
+copy.</p>
+
+<h2 class="section">8. Colours and theme</h2>
+
+<p>EQ Tray follows the Windows theme. The panel takes the colours of the taskbar, the Windows
+accent colour and your light or dark mode setting. You do not set a colour in EQ Tray.</p>
+
+<ul>
+  <li><strong>Light mode</strong>: the panel is light and the text is dark.</li>
+  <li><strong>Dark mode</strong>: the panel is dark and the text is light.</li>
+  <li><strong>Accent colour</strong>: the switch, the filled part of the sliders, the tick in the
+  settings menu and the icons use it.</li>
+  <li><strong>Accent colour on taskbar</strong>: when this Windows setting is on, the panel border
+  gets a light tint of the accent colour.</li>
+</ul>
+
+<p>EQ Tray reads the colour of the taskbar itself, not a fixed colour. A light taskbar, a dark
+taskbar, a black taskbar and a coloured taskbar all give a matching panel.</p>
+
+<div class="compare">
+  <figure>
+    <img src="img/10-panel-light.png" alt="Panel in light mode">
+    <figcaption>Light mode: light panel, dark text.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/20-panel-dark.png" alt="Panel in dark mode">
+    <figcaption>Dark mode: dark panel, light text. The tray icon uses white bars.</figcaption>
+  </figure>
+</div>
+
+<p>The taskbar icon also has a light and a dark version. The bars change colour with the theme, so
+the icon stays easy to see.</p>
+
+<p>You change the theme in <strong>Settings &gt; Personalisation &gt; Colours</strong>. EQ Tray
+reads the new colours at once. It also checks them every 3 seconds, so a theme tool that changes
+the colours without a message still reaches the panel. You do not restart EQ Tray.</p>
+
+<figure class="theme-shot">
+  <img src="img/30-colours-light.png" alt="Windows Settings, Personalisation, Colours in light mode, with the EQ Tray panel on the right">
+  <figcaption>Light mode: Windows Settings &gt; Personalisation &gt; Colours. The accent colour
+  also colours the EQ Tray panel and its switch.</figcaption>
+</figure>
+
+<figure class="theme-shot">
+  <img src="img/30-colours-dark.png" alt="Windows Settings, Personalisation, Colours in dark mode, with the EQ Tray panel on the right">
+  <figcaption>Dark mode: the same Colours page in dark mode. EQ Tray takes the dark panel and
+  the same accent colour.</figcaption>
+</figure>
+
+<h2 class="section">9. Volume, sound quality and delays</h2>
+
+<h3>How the sound goes</h3>
+<p>By design, sandboxed Windows desktop apps (such as Microsoft Store apps) are not allowed to
+inject custom Audio Processing Objects (APOs) or hook directly into your hardware audio drivers.</p>
+<ol>
+  <li>Apps play to <strong>EQ Tray (VB-Audio Virtual Cable)</strong>. EQ Tray makes it the default
+  playback device.</li>
+  <li>EQ Tray reads that stream.</li>
+  <li>The five sliders and the preset curve change the sound.</li>
+  <li>The sound goes to your real speakers.</li>
+</ol>
+
+<h3>Volume keys</h3>
+<p>The Windows volume keys, the taskbar slider and mute work as usual. While EQ Tray is on, the
+speaker is at 100% and EQ Tray sets the level. The sentence <em>EQ Tray (VB-Audio Virtual Cable)</em>
+in the Windows volume popup is normal.</p>
+
+<h3>Latency and format</h3>
+<p>The sound is 48 kHz, 24-bit stereo. The delay is about 100 to 200 ms. The delay is not a problem
+for music. It is too much for live monitoring.</p>
+<p>If the speaker or the cable has a different format, set both to 48 kHz, 24-bit in the Windows
+sound settings.</p>
+
+<h2 class="section">10. Settings, log file and removal</h2>
+
+<h3>Saved settings</h3>
+<p>EQ Tray keeps the slider values, the speaker and the switch state in
+<code>%APPDATA%\EQTray\settings.json</code>.</p>
+
+<h3>Log file</h3>
+<p>EQ Tray writes a log to <code>%LOCALAPPDATA%\EQTray\logs\EQTray.log</code>. It records starts,
+stops, routing changes and errors. The file is 1 MB at most. When it is full, it becomes
+<code>EQTray.log.old</code> and a new file starts. Send this file with a bug report.</p>
+
+<h3>Remove EQ Tray</h3>
+<ol>
+  <li>Open <strong>Settings &gt; Apps &gt; Installed apps</strong>.</li>
+  <li>Find <strong>EQ Tray</strong> and click <strong>Uninstall</strong>.</li>
+  <li>Follow the wizard.</li>
+</ol>
+<p>The uninstaller gives the sound back to the normal speaker and removes the settings. It asks
+about the VB-Cable driver. Keep the driver when other programs use it.</p>
+
+<h3>If the sound is missing</h3>
+<ul>
+  <li>Open the panel and check the status line. <strong>DSP Active</strong> means EQ Tray works.</li>
+  <li>Open the settings menu and check the speaker. Choose your speakers again.</li>
+  <li>Start the app that plays the sound again. Some apps keep the device they started with.</li>
+  <li>Restart EQ Tray: right click the icon and click <strong>Quit EQ Tray</strong>, then start EQ
+  Tray again.</li>
+  <li>Check <code>EQTray.log</code> for errors.</li>
+</ul>
+
+</body>
+</html>

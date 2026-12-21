@@ -1,0 +1,114 @@
+<Window x:Class="EQTray.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About EQ Tray"
+        Width="360"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        FontSize="13"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        Activated="Window_Activated"
+        Deactivated="Window_Deactivated"
+        KeyDown="Window_KeyDown">
+
+    <Window.Resources>
+        <Style x:Key="AboutLinkStyle" TargetType="{x:Type Hyperlink}">
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="TextDecorations" Value="{x:Null}" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="TextDecorations" Value="Underline" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="AboutBodyStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="LineHeight" Value="17" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+        <Style x:Key="AboutHeadStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,4,0,4" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Border Margin="16"
+                Background="{DynamicResource PanelBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="16,14,16,14">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="24" ShadowDepth="0" Opacity="0.45" Color="Black" />
+            </Border.Effect>
+
+            <StackPanel>
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="About EQ Tray"
+                                   FontSize="14.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   VerticalAlignment="Center" />
+                        <TextBlock x:Name="VersionText"
+                                   Text="Version 1.2.2"
+                                   FontSize="10.5"
+                                   Foreground="{DynamicResource SubtleBrush}"
+                                   Margin="8,2,0,0"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Button HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource IconButtonStyle}"
+                            Click="Close_Click"
+                            ToolTip="Close"
+                            AutomationProperties.Name="Close">
+                        <TextBlock Text="&#xE711;"
+                                   FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource SubtleBrush}" />
+                    </Button>
+                </Grid>
+
+                <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,10,0,12" />
+
+                <TextBlock Style="{StaticResource AboutBodyStyle}">
+                    <Run Text="EQ Tray adds a sound enhancer to Windows. It sends all system sound through a virtual audio cable, applies the five effects from the panel and plays the result on your speaker." />
+                </TextBlock>
+                <TextBlock Style="{StaticResource AboutBodyStyle}">
+                    <Run Text="The switch at the top turns the effect on and off. When it is off, sound goes straight to your speaker again. The sliders change the sound: Clarity, Ambience, Surround Sound, Dynamic Boost and Bass Boost. The preset tiles set a hidden ten-band EQ curve and leave the sliders as you set them, so the curve and the sliders add to each other. A level match keeps the loudness the same, so turning the effect off does not change how loud the music is." />
+                </TextBlock>
+
+                <TextBlock Text="VB-Cable" Style="{StaticResource AboutHeadStyle}" />
+                <TextBlock Style="{StaticResource AboutBodyStyle}">
+                    <Run Text="EQ Tray sends audio through VB-Cable, the free virtual audio cable driver from VB-Audio. All credit for the driver goes to VB-Audio. VB-Cable is donationware: support the author if you like it. " />
+                    <Hyperlink Style="{StaticResource AboutLinkStyle}" Click="VbCable_Click">vb-audio.com/Cable</Hyperlink>
+                </TextBlock>
+
+                <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,2,0,10" />
+
+                <TextBlock Style="{StaticResource AboutBodyStyle}" Margin="0,0,0,4">
+                    <Run Text="Made by " />
+                    <Hyperlink Style="{StaticResource AboutLinkStyle}" Click="Author_Click">Javi8px</Hyperlink>
+                </TextBlock>
+                <TextBlock Style="{StaticResource AboutBodyStyle}" Margin="0">
+                    <Run Text="Support the app: " />
+                    <Hyperlink Style="{StaticResource AboutLinkStyle}" Click="Donate_Click">Donate</Hyperlink>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
