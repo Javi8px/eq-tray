@@ -106,7 +106,7 @@ EQ Tray is already installed, the setup first asks if you want to uninstall it.
 
 ## Requirements
 
-- Windows 10 or 11, 64-bit.
+- Windows 11, 64-bit.
 - .NET Desktop Runtime 10. The setup installs it when it is missing.
 - VB-Cable virtual audio cable. The setup downloads the free driver from vb-audio.com and
   installs it silently when it is missing. VB-Cable is donationware from VB-Audio; all
