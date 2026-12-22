@@ -149,7 +149,7 @@ public partial class App : Application
         _showListener.Start();
 
         var versionInfo = typeof(App).Assembly.GetName().Version;
-        var version = versionInfo is null ? "1.2.3" : versionInfo.Build > 0 ? versionInfo.ToString(3) : versionInfo.ToString(2);
+        var version = versionInfo is null ? "1.2.4" : versionInfo.Build > 0 ? versionInfo.ToString(3) : versionInfo.ToString(2);
         _startLogged = true;
         Log.Info($"EQ Tray {version} started (pid {Environment.ProcessId}, args '{string.Join(' ', e.Args)}')");
 
@@ -208,19 +208,16 @@ public partial class App : Application
 
     /// <summary>
     /// Watches sleep and wake. Windows resets the audio streams on resume, so routing
-    /// is paused before sleep and started again after wake.
+    /// is paused before sleep and started again after wake. The flyout window receives
+    /// the power messages, so no extra window is created and nothing shows in the taskbar.
     /// </summary>
     private void AttachPowerListener()
     {
         try
         {
-            var parameters = new HwndSourceParameters("EQTray.PowerListener")
-            {
-                Width = 1,
-                Height = 1
-            };
-            _powerSource = new HwndSource(parameters);
-            _powerSource.AddHook(PowerWndProc);
+            var handle = new WindowInteropHelper(_flyout).EnsureHandle();
+            _powerSource = HwndSource.FromHwnd(handle);
+            _powerSource?.AddHook(PowerWndProc);
         }
         catch (Exception ex)
         {
@@ -556,7 +553,7 @@ public partial class App : Application
         try
         {
             _powerSource?.RemoveHook(PowerWndProc);
-            _powerSource?.Dispose();
+            _powerSource = null;
         }
         catch
         {

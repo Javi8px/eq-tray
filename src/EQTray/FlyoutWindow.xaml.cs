@@ -532,6 +532,111 @@ public partial class FlyoutWindow : Window
         new AboutWindow().Show();
     }
 
+    private bool _updateRunning;
+
+    private async void UpdateMenuItem_Click(object sender, RoutedEventArgs e)
+    {
+        GearMenu.IsOpen = false;
+        if (_updateRunning)
+        {
+            return;
+        }
+
+        _updateRunning = true;
+        var current = UpdateService.CurrentVersionText;
+        try
+        {
+            ReleaseInfo? release;
+            try
+            {
+                release = await UpdateService.GetLatestReleaseAsync();
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                System.Windows.MessageBox.Show(this,
+                    "Could not check for updates. Check the internet connection and try again.",
+                    "EQ Tray", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (release is null)
+            {
+                System.Windows.MessageBox.Show(this,
+                    "Could not read the latest release from GitHub.",
+                    "EQ Tray", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (release.Version <= UpdateService.CurrentVersion)
+            {
+                System.Windows.MessageBox.Show(this,
+                    $"EQ Tray {current} is the latest version.",
+                    "EQ Tray", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            var answer = System.Windows.MessageBox.Show(this,
+                $"EQ Tray {release.VersionText} is available. You have version {current}.\n\n" +
+                "Download and install it now? EQ Tray closes and starts again when the install is done.",
+                "EQ Tray update", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (answer != MessageBoxResult.Yes)
+            {
+                return;
+            }
+
+            string installerPath;
+            try
+            {
+                installerPath = await UpdateService.DownloadInstallerAsync(release);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                System.Windows.MessageBox.Show(this,
+                    "The update could not be downloaded. Check the internet connection and try again.",
+                    "EQ Tray", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            var appPath = Environment.ProcessPath;
+            if (string.IsNullOrWhiteSpace(appPath))
+            {
+                System.Windows.MessageBox.Show(this,
+                    "The update could not start because the EQ Tray program path was not found.",
+                    "EQ Tray", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            Log.Info($"Updating EQ Tray {current} to {release.VersionText}");
+            Hide();
+            try
+            {
+                UpdateService.StartInstallerAndRestart(installerPath, appPath);
+            }
+            catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 1223)
+            {
+                // The user cancelled the Windows permission prompt.
+                Log.Info("Update cancelled at the Windows permission prompt");
+                return;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                System.Windows.MessageBox.Show(
+                    "The update could not start.",
+                    "EQ Tray", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            _exit();
+        }
+        finally
+        {
+            _updateRunning = false;
+        }
+    }
+
     private void StartupMenuItem_Click(object sender, RoutedEventArgs e)
     {
         GearMenu.IsOpen = false;

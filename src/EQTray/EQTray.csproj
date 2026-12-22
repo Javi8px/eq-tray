@@ -12,7 +12,7 @@
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <RootNamespace>EQTray</RootNamespace>
     <AssemblyName>EQTray</AssemblyName>
-    <Version>1.2.3</Version>
+    <Version>1.2.4</Version>
     <!-- Framework-dependent: the installer fetches the .NET Desktop Runtime when missing. -->
     <SelfContained>false</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>

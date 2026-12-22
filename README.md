@@ -14,7 +14,7 @@ taskbar. Five sliders and seven presets change the sound of all your apps.
 
 ## Download
 
-[Download EQ Tray 1.2.3 for Windows](https://github.com/Javi8px/eq-tray/releases/latest/download/EQTray-Setup-1.2.3.exe) (about 2.5 MB).
+[Download EQ Tray 1.2.4 for Windows](https://github.com/Javi8px/eq-tray/releases/latest/download/EQTray-Setup-1.2.4.exe) (about 2.5 MB).
 See all [releases](https://github.com/Javi8px/eq-tray/releases) for older versions.
 
 ## Requirements
@@ -27,7 +27,7 @@ See all [releases](https://github.com/Javi8px/eq-tray/releases) for older versio
 
 ## Install
 
-1. Run `EQTray-Setup-1.2.3.exe`.
+1. Run `EQTray-Setup-1.2.4.exe`.
 2. Setup installs .NET Desktop Runtime 10 and VB-Cable when they are missing. A restart can be
    needed after the driver installs.
 3. Start EQ Tray. It sets CABLE Input as the default playback device and plays sound on your
@@ -152,6 +152,7 @@ The gear at the bottom-right of the flyout opens a small menu:
   running; the item changes to **Turn on EQ Tray**. The status shows **DSP bypassed** in red.
 - **Quit EQ Tray** - force-closes the app after restoring the normal speakers.
 - **About EQ Tray** - short description, version and credits.
+- **Check for updates** - asks GitHub for the latest release. When a newer version is there, EQ Tray downloads the setup program from GitHub, installs it and starts again.
 
 The switch at the top-right does the same as **Turn off EQ Tray**: it bypasses the DSP, restores
 the normal Windows speaker, and shows **DSP bypassed** with a red dot. When the DSP is active the
@@ -199,7 +200,7 @@ You do not need to open Inno Setup. Run:
 ```
 
 The script runs `dotnet publish` and then Inno Setup's command-line compiler. The installer is
-written to `dist\EQTray-Setup-1.2.3.exe`.
+written to `dist\EQTray-Setup-1.2.4.exe`.
 
 The build is framework-dependent, so the installer is small (about 2.5 MB). It needs .NET Desktop
 Runtime 10 on the PC. Setup checks for the runtime and offers a download task when it is missing;
@@ -235,7 +236,7 @@ bundled or modified, in line with VB-Audio's licence
 (<https://vb-audio.com/Services/licensing.htm>): origin vb-cable.com, donationware, all
 participations are welcome. A restart can be needed after the driver installs.
 
-A silent setup (`EQTray-Setup-1.2.3.exe /VERYSILENT`) has no pages: it installs the .NET runtime
+A silent setup (`EQTray-Setup-1.2.4.exe /VERYSILENT`) has no pages: it installs the .NET runtime
 when it is missing and always installs the missing VB-Cable driver, both without dialogs. Errors
 go to the setup log (`/LOG=file`) instead of a message box. Both downloads and both driver
 installs run from `PrepareToInstall`, so they work in the wizard and in a silent setup.

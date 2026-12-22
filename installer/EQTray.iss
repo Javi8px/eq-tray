@@ -1,5 +1,5 @@
 #define MyAppName "EQ Tray"
-#define MyAppVersion "1.2.3"
+#define MyAppVersion "1.2.4"
 #define MyAppPublisher "javi8px"
 #define MyAppExeName "EQTray.exe"
 #define VbCableUrl "https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack45.zip"
