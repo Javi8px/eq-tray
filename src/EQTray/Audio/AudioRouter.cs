@@ -40,6 +40,7 @@ public sealed class AudioRouter
 
     private Thread? _volumeMonitor;
     private volatile bool _volumeMonitorStop;
+    private CancellationTokenSource? _startRetry;
 
     private RoutingState _state = RoutingState.Stopped;
     private string _statusText = "Starting audio routing...";
@@ -289,8 +290,121 @@ public sealed class AudioRouter
         await StartAsync();
     }
 
+    /// <summary>
+    /// Starts routing and tries again for a while when Windows is still loading
+    /// the audio devices at startup or after wake.
+    /// </summary>
+    public async Task StartWithRetryAsync()
+    {
+        CancelStartRetry();
+        var retry = new CancellationTokenSource();
+        _startRetry = retry;
+        var deadline = DateTime.UtcNow + TimeSpan.FromSeconds(60);
+        try
+        {
+            while (!retry.IsCancellationRequested)
+            {
+                await StartAsync();
+                if (State == RoutingState.Running || _userStopped || retry.IsCancellationRequested)
+                {
+                    break;
+                }
+
+                if (DateTime.UtcNow >= deadline)
+                {
+                    Log.Warn("Audio routing did not start; stopped trying until the next click.");
+                    break;
+                }
+
+                Log.Info("Audio routing not ready yet; trying again in 2 seconds.");
+                try
+                {
+                    await Task.Delay(2000, retry.Token);
+                }
+                catch (OperationCanceledException)
+                {
+                    break;
+                }
+            }
+        }
+        finally
+        {
+            if (ReferenceEquals(_startRetry, retry))
+            {
+                _startRetry = null;
+            }
+
+            retry.Dispose();
+        }
+    }
+
+    /// <summary>
+    /// Stops the audio streams when Windows goes to sleep. The user's on/off choice
+    /// stays as it is, so routing starts again after wake.
+    /// </summary>
+    public void PauseForSystemSuspend()
+    {
+        if (_userStopped || !_settings.RoutingEnabled)
+        {
+            return;
+        }
+
+        CancelStartRetry();
+        try
+        {
+            Cleanup(restoreDefault: true);
+        }
+        catch
+        {
+            // Going to sleep; best effort.
+        }
+
+        SetState(RoutingState.Stopped, "Waiting for wake...");
+    }
+
+    /// <summary>
+    /// Rebuilds the audio streams after wake. Windows resets the streams and often
+    /// the default playback device on resume, so routing has to start again.
+    /// </summary>
+    public async Task ResumeFromSystemSuspendAsync()
+    {
+        if (_userStopped || !_settings.RoutingEnabled)
+        {
+            return;
+        }
+
+        CancelStartRetry();
+        if (State is RoutingState.Running or RoutingState.Starting)
+        {
+            Cleanup(restoreDefault: true);
+            SetState(RoutingState.Stopped, "Waiting for audio devices...");
+        }
+
+        await StartWithRetryAsync();
+    }
+
+    private void CancelStartRetry()
+    {
+        var retry = _startRetry;
+        _startRetry = null;
+        if (retry is null)
+        {
+            return;
+        }
+
+        try
+        {
+            retry.Cancel();
+        }
+        catch
+        {
+            // Already cancelled or disposed.
+        }
+    }
+
     public void Suspend()
     {
+        CancelStartRetry();
         _suspendRequested = true;
         Cleanup(restoreDefault: true);
         _settings.RoutingEnabled = false;
@@ -307,6 +421,7 @@ public sealed class AudioRouter
         }
 
         _exitHandled = true;
+        CancelStartRetry();
         _suspendRequested = true;
         try
         {

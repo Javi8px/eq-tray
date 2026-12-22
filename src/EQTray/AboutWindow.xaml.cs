@@ -15,7 +15,7 @@ public partial class AboutWindow : Window
         InitializeComponent();
 
         var version = typeof(App).Assembly.GetName().Version;
-        var versionText = version is null ? "1.2.2" : version.Build > 0 ? version.ToString(3) : version.ToString(2);
+        var versionText = version is null ? "1.2.3" : version.Build > 0 ? version.ToString(3) : version.ToString(2);
         VersionText.Text = $"Version {versionText}";
 
         Loaded += (_, _) => PositionWindow();

@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
+using System.Windows.Interop;
 using EQTray.Audio;
 using EQTray.Models;
 
@@ -20,6 +21,7 @@ public partial class App : Application
     private TrayController _tray = null!;
     private FlyoutWindow _flyout = null!;
     private DateTime _lastToggleAt = DateTime.MinValue;
+    private HwndSource? _powerSource;
     private static bool _startLogged;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -147,7 +149,7 @@ public partial class App : Application
         _showListener.Start();
 
         var versionInfo = typeof(App).Assembly.GetName().Version;
-        var version = versionInfo is null ? "1.2.2" : versionInfo.Build > 0 ? versionInfo.ToString(3) : versionInfo.ToString(2);
+        var version = versionInfo is null ? "1.2.3" : versionInfo.Build > 0 ? versionInfo.ToString(3) : versionInfo.ToString(2);
         _startLogged = true;
         Log.Info($"EQ Tray {version} started (pid {Environment.ProcessId}, args '{string.Join(' ', e.Args)}')");
 
@@ -185,6 +187,7 @@ public partial class App : Application
 
         _router.StatusChanged += (_, _) => OnRouterChanged();
         _router.BypassChanged += (_, _) => OnRouterChanged();
+        AttachPowerListener();
 
         AppDomain.CurrentDomain.ProcessExit += (_, _) => SafeStop();
         SessionEnding += (_, _) => SafeStop();
@@ -193,13 +196,61 @@ public partial class App : Application
 
         if (_settings.RoutingEnabled)
         {
-            _ = _router.StartAsync();
+            // At logon the audio devices may not be ready yet, so retry for a while.
+            _ = _router.StartWithRetryAsync();
         }
 
         if (!minimized || preview)
         {
             ShowFlyout();
         }
+    }
+
+    /// <summary>
+    /// Watches sleep and wake. Windows resets the audio streams on resume, so routing
+    /// is paused before sleep and started again after wake.
+    /// </summary>
+    private void AttachPowerListener()
+    {
+        try
+        {
+            var parameters = new HwndSourceParameters("EQTray.PowerListener")
+            {
+                Width = 1,
+                Height = 1
+            };
+            _powerSource = new HwndSource(parameters);
+            _powerSource.AddHook(PowerWndProc);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex);
+        }
+    }
+
+    private IntPtr PowerWndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        const int WmPowerBroadcast = 0x0218;
+        if (msg != WmPowerBroadcast)
+        {
+            return IntPtr.Zero;
+        }
+
+        var mode = wParam.ToInt32();
+        switch (mode)
+        {
+            case 0x0004: // PBT_APMSUSPEND
+                Log.Info("System suspend: pausing audio routing");
+                _router.PauseForSystemSuspend();
+                break;
+            case 0x0012: // PBT_APMRESUMEAUTOMATIC
+            case 0x0007: // PBT_APMRESUMESUSPEND
+                Log.Info($"System resume ({mode}): restarting audio routing");
+                _ = _router.ResumeFromSystemSuspendAsync();
+                break;
+        }
+
+        return IntPtr.Zero;
     }
 
     private void ShowAbout()
@@ -502,6 +553,15 @@ public partial class App : Application
     {
         _exiting = true;
         SafeStop();
+        try
+        {
+            _powerSource?.RemoveHook(PowerWndProc);
+            _powerSource?.Dispose();
+        }
+        catch
+        {
+            // Shutting down.
+        }
         if (_startLogged)
         {
             Log.Info("EQ Tray stopped");

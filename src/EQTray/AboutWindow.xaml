@@ -64,7 +64,7 @@
                                    Foreground="{DynamicResource TextBrush}"
                                    VerticalAlignment="Center" />
                         <TextBlock x:Name="VersionText"
-                                   Text="Version 1.2.2"
+                                   Text="Version 1.2.3"
                                    FontSize="10.5"
                                    Foreground="{DynamicResource SubtleBrush}"
                                    Margin="8,2,0,0"
